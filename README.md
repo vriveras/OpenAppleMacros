@@ -36,22 +36,24 @@ Legend:
 - 🌗 = partially supported
 - ❌ = not yet supported
 
-### ❌ AppIntents
+### ✅ AppIntents
 
-AppIntents also emits extra metadata via `appintentsmetadataprocessor`, so implementing support will require
-more than just the macros.
+The macros match Xcode 27.3 (27C47) byte for byte on wincode's golden corpus (`parity/corpus/macros/appintents`).
+AppIntents also emits extra metadata via `appintentsmetadataprocessor`, which isn't part of this package; without
+it, apps build and run, but the system won't discover their intents and shortcuts.
 
 | Macro | Status | Notes |
 | - | - | - |
-| `@AppEntity` | ❌ | |
-| `@AppEnum` | ❌ | |
-| `@AppIntent` | ❌ | |
-| `@AssistantEntity` | ❌ | |
-| `@AssistantEnum` | ❌ | |
-| `@AssistantIntent` | ❌ | |
-| `@ComputedProperty` | ❌ | |
-| `@DeferredProperty` | ❌ | |
-| `@UnionValue` | ❌ | |
+| `@AppEntity` | ✅ | |
+| `@AppEnum` | ✅ | |
+| `@AppIntent` | ✅ | |
+| `@AssistantEntity` | ✅ | |
+| `@AssistantEnum` | ✅ | |
+| `@AssistantIntent` | ✅ | |
+| `@ComputedProperty` | ✅ | |
+| `@DeferredProperty` | ✅ | |
+| `@UnionValue` | ✅ | |
+| `@_ModelDelegationIntent` | ✅ | |
 
 ### ✅ FoundationModels
 
@@ -70,13 +72,13 @@ Applies to `AppKit`, `SwiftUI`, `UIKit`, `WidgetKit`
 | `@Preview` | 🌗 | Expands to empty output |
 | `@Previewable` | 🌗 | Expands to empty output |
 
-### ❌ StateReporting
+### ✅ StateReporting
 
 | Macro | Status | Notes |
 | - | - | - |
-| `@ReportableMetadata` | ❌ | |
-| `@ReportableMetadataIgnored` | ❌ | |
-| `@ReportableMetadataKey` | ❌ | |
+| `@ReportableMetadata` | ✅ | |
+| `@ReportableMetadataIgnored` | ✅ | |
+| `@ReportableMetadataKey` | ✅ | |
 
 ### ❌ SwiftData
 
@@ -100,9 +102,13 @@ Applies to `AppKit`, `SwiftUI`, `UIKit`, `WidgetKit`
 | `@Entry` | ✅ | |
 | `@State` | ✅ | |
 
-### ❌ TipKit
+### ✅ TipKit
+
+Matches Xcode 27.3 (27C47) byte for byte on wincode's golden corpus (`parity/corpus/macros/tipkit`), diagnostics included.
+`#Rule`'s predicate translation (`Sources/TipKitMacros/PredicateRewriter.swift`) is adapted from swift-foundation's
+open source `#Predicate` macro (Apache License 2.0 with Runtime Library Exception, see the file header).
 
 | Macro | Status | Notes |
 | - | - | - |
-| `@Parameter` | ❌ | |
-| `@Rule` | ❌ | |
+| `@Parameter` | ✅ | |
+| `#Rule` | ✅ | |
