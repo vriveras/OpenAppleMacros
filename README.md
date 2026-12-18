@@ -78,18 +78,23 @@ Applies to `AppKit`, `SwiftUI`, `UIKit`, `WidgetKit`
 | `@ReportableMetadataIgnored` | ❌ | |
 | `@ReportableMetadataKey` | ❌ | |
 
-### ❌ SwiftData
+### ✅ SwiftData
+
+Includes `@Query` from `_SwiftData_SwiftUI`. Matches Xcode 27.3 (27C47) byte-for-byte on 141 snippets; implemented black-box
+from the `.swiftinterface` declarations and observed expansions.
 
 | Macro | Status | Notes |
 | - | - | - |
-| `@Attribute` | ❌ | |
-| `@Index` | ❌ | |
-| `@Model` | ❌ | |
-| `@ModelActor` | ❌ | |
-| `@Query` | ❌ | |
-| `@Relationship` | ❌ | |
-| `@Transient` | ❌ | |
-| `@Unique` | ❌ | |
+| `@Attribute` | ✅ | Expands to nothing; read by `@Model` |
+| `#Index` | ✅ | Expands to nothing; `@Model` folds it into `schemaMetadata` |
+| `@Model` | ✅ | Including subclasses (iOS 26+) |
+| `@ModelActor` | ✅ | |
+| `@Query` | ✅ | |
+| `@Relationship` | ✅ | Expands to nothing; read by `@Model` |
+| `@Transient` | ✅ | Expands to nothing |
+| `#Unique` | ✅ | Expands to nothing; `@Model` folds it into `schemaMetadata` |
+| `@_PersistedProperty` | ✅ | Added by `@Model` |
+| `@_TransformablePersistedProperty` | ✅ | Added by `@Model` |
 
 ### ✅ SwiftUI
 
